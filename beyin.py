@@ -99,7 +99,7 @@ print("KAYDEDILDI")
 import os,subprocess,time,json,urllib.parse
 subprocess.run(["ffmpeg","-y","-i","kart.jpg","-vf","scale=2160:3840,zoompan=z='min(zoom+0.0015,1.15)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=175:s=1080x1920:fps=25","-c:v","libx264","-pix_fmt","yuv420p","reels.mp4"],check=True)
 print("REELS HAZIR")
-url=json.loads(subprocess.check_output(["curl","-s","-A","Mozilla/5.0","-F","files[]=@reels.mp4","https://uguu.se/upload"],text=True))["files"][0]["url"]
+url=""
 print("VIDEO URL",url)
 token=os.environ["FB_PAGE_TOKEN"]
 ig=os.environ["IG_USER_ID"]
@@ -111,8 +111,8 @@ def post(yol,veri):
 def get(yol):
  r=urllib.request.Request("https://graph.facebook.com/v21.0/"+yol+"?fields=status_code&access_token="+token)
  return json.load(urllib.request.urlopen(r))
-c=post(ig+"/media",{"media_type":"REELS","video_url":url,"caption":cap,"share_to_feed":"true"})
-print("CONTAINER",c)
+c=post(ig+"/media",{"media_type":"REELS","upload_type":"resumable","caption":cap,"share_to_feed":"true"})
+print("CONTAINER",c);v=open("reels.mp4","rb").read();r=urllib.request.Request(c["uri"],data=v,method="POST",headers={"Authorization":"OAuth "+token,"offset":"0","file_size":str(len(v))});print("UPLOAD",urllib.request.urlopen(r).read())
 for i in range(30):
  time.sleep(10)
  s=get(c["id"])
