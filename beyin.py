@@ -112,10 +112,12 @@ ig = os.environ["IG_USER_ID"]
 aciklama = f"{u['ad']}\n{u['eski']:,.2f} TL yerine {u['yeni']:,.2f} TL\nLink: {u.get('link','')}\n#indirim #firsat"
 r = requests.post("https://graph.facebook.com/v21.0/me/photos", data={"access_token": token, "published": "false"}, files={"source": open("kart.jpg","rb")})
 print("FB FOTO", r.text)
-foto_id = r.json()["id"]
+foto_id = r.json()["id"]  if "id" in r.json() else "0"
 r = requests.get(f"https://graph.facebook.com/v21.0/{foto_id}", params={"fields": "images", "access_token": token})
 print("FOTO LINK", r.text)
-foto_url = r.json()["images"][0]["source"]
+foto_url = r.json()["images"][0]["source"]  if "images" in r.json() else ""
+foto_url = foto_url or requests.post("https://catbox.moe/user/api.php",data={"reqtype":"fileupload"},files={"fileToUpload":open("kart.jpg","rb")}).text.strip()
+print("FOTO URL",foto_url)
 r = requests.post(f"https://graph.facebook.com/v21.0/{ig}/media", data={"image_url": foto_url, "caption": aciklama, "access_token": token})
 print("IG KUTU", r.text)
 kutu = r.json()["id"]
