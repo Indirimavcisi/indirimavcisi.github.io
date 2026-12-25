@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 KELIMELER = ["kulaklik","airfryer","supurge","termos","nevresim","ayakkabi","parfum","saat"]
 H = {"User-Agent":"Mozilla/5.0","Accept":"application/json"}
-
+H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36","Accept":"application/json","Accept-Language":"tr-TR","Referer":"https://www.trendyol.com/","Origin":"https://www.trendyol.com","x-channel-id":"1","x-country-code":"TR","x-language":"tr","x-storefront-id":"1"}
 def cek(kelime):
     q = urllib.parse.quote(kelime)
     url = f"https://apigw.trendyol.com/discovery-sfint-search-service/api/search/products/?channelId=1&culture=tr-TR&countryCode=TR&storefrontId=1&language=tr&pageSize=36&pi=1&q={q}&qt={q}&st={q}&os=1"
