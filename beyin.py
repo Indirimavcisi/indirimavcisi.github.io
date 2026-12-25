@@ -103,7 +103,7 @@ url=""
 print("VIDEO URL",url)
 token=os.environ["FB_PAGE_TOKEN"]
 ig=os.environ["IG_USER_ID"]
-cap=u["ad"]+"\n"+f"{u['eski']:,.2f} TL yerine {u['yeni']:,.2f} TL\nLink profilde\n#indirim #firsat #kampanya"
+cap=u["ad"]+"\n"+f"{u['eski']:,.2f} TL yerine {u['yeni']:,.2f} TL\n"+u["link"]+"\n#indirim #firsat #kampanya"
 def post(yol,veri):
  veri["access_token"]=token
  r=urllib.request.Request("https://graph.facebook.com/v21.0/"+yol,data=urllib.parse.urlencode(veri).encode())
@@ -119,4 +119,4 @@ for i in range(30):
  print("DURUM",s)
  if s.get("status_code")=="FINISHED":break
 p=post(ig+"/media_publish",{"creation_id":c["id"]})
-print("PAYLASILDI",p)
+print("PAYLASILDI",p);print(post(p["id"]+"/comments",{"message":u["link"]}))
