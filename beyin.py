@@ -1,4 +1,4 @@
-import json, urllib.request, urllib.parse, io, os, subprocess, textwrap, random
+import json, urllib.request, urllib.parse, io, os, subprocess, textwrap, random, time
 from PIL import Image, ImageDraw, ImageFont
 KELIMELER = ["kulaklik","airfryer","supurge","termos","nevresim","ayakkabi","parfum","saat"]
 H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36","Accept":"application/json","Accept-Language":"tr-TR","Referer":"https://www.trendyol.com/","Origin":"https://www.trendyol.com","x-channel-id":"1","x-country-code":"TR","x-language":"tr","x-storefront-id":"1"}
@@ -61,4 +61,36 @@ for u in adaylar:
         img = "https://cdn.dsmcdn.com" + img
     link = u.get("url") or ""
     if link and not link.startswith("http"):
-        link = "https://www.trendyol.com" +
+        link = "https://www.trendyol.com" + link
+    if img:
+        temiz.append({"ad":ad,"yeni":yeni,"eski":eski,"yuzde":yuzde,"img":img,"link":link})
+temiz.sort(key=lambda x:-x["yuzde"])
+print("TOPLAM INDIRIMLI", len(temiz))
+if not temiz:
+    raise SystemExit("Urun bulunamadi")
+u = random.choice(temiz[:30])
+print("SECILEN", u)
+W,Hh = 1080,1920
+kart = Image.new("RGB",(W,Hh),(0,0,0))
+d = ImageDraw.Draw(kart)
+def font(s,b=True):
+    yol = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if b else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    return ImageFont.truetype(yol,s)
+d.rectangle([0,0,W,170],fill=(255,122,0))
+d.text((45,45),"INDIRIM AVCISI",fill=(255,255,255),font=font(72))
+try:
+    req = urllib.request.Request(u["img"],headers=H)
+    foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB")
+    foto.thumbnail((980,980))
+    zemin = Image.new("RGB",(980,980),(255,255,255))
+    zemin.paste(foto,((980-foto.width)//2,(980-foto.height)//2))
+    kart.paste(zemin,(50,220))
+except Exception as e:
+    print("FOTO HATA",e)
+y = 1260
+for satir in textwrap.wrap(u["ad"],28)[:2]:
+    d.text((50,y),satir,fill=(255,255,255),font=font(52)); y += 68
+d.text((50,y+20),f"{u['eski']:,.2f} TL yerine %{u['yuzde']} indirimle",fill=(180,180,180),font=font(44,False))
+d.text((50,y+95),f"{u['yeni']:,.2f} TL",fill=(255,122,0),font=font(96))
+d.rectangle([0,Hh-120,W,Hh],fill=(255,122,0))
+d.text((45,Hh-90),"Link prof
