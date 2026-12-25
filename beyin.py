@@ -99,7 +99,7 @@ print("KAYDEDILDI")
 import os,subprocess,time,json,urllib.parse
 subprocess.run(["ffmpeg","-y","-i","kart.jpg","-vf","scale=2160:3840,zoompan=z='min(zoom+0.0015,1.15)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=175:s=1080x1920:fps=25","-c:v","libx264","-pix_fmt","yuv420p","reels.mp4"],check=True)
 print("REELS HAZIR")
-url=subprocess.check_output(["curl","-s","-A","Mozilla/5.0","-F","reqtype=fileupload","-F","fileToUpload=@reels.mp4","https://catbox.moe/user/api.php"],text=True).strip()
+url=subprocess.check_output(["curl","-s","-A","Mozilla/5.0","-F","reqtype=fileupload","-F","time=72h","-F","fileToUpload=@reels.mp4","https://litterbox.catbox.moe/resources/internals/api.php"],text=True).strip()
 print("VIDEO URL",url)
 token=os.environ["FB_PAGE_TOKEN"]
 ig=os.environ["IG_USER_ID"]
