@@ -55,7 +55,8 @@ for u in adaylar:
     yuzde = round((eski-yeni)*100/eski)
     if yuzde < 30:
         continue
-    ad = ((u.get("brand") or {}).get("name","") + " " + u.get("name","")).strip()
+    b=u.get("brand"); ad=((b.get("name","") if isinstance(b,dict) else (b or ""))+" "+u.get("name","")).strip()
+    #ad = ((u.get("brand") or {}).get("name","") + " " + u.get("name","")).strip()
     if ad in gorulen:
         continue
     gorulen.add(ad)
