@@ -1,0 +1,31 @@
+name: Indirim Beyni
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
+    - cron: "0 4 * * *"
+    - cron: "0 7 * * *"
+    - cron: "0 11 * * *"
+    - cron: "0 16 * * *"
+    - cron: "0 19 * * *"
+permissions:
+  contents: write
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python beyin.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kart-ve-reels
+          path: |
+            kart.jpg
+            reels.mp4
+            urun.json
+            
