@@ -117,7 +117,9 @@ r = requests.get(f"https://graph.facebook.com/v21.0/{foto_id}", params={"fields"
 print("FOTO LINK", r.text)
 foto_url = r.json()["images"][0]["source"]  if "images" in r.json() else ""
 foto_url = foto_url or requests.post("https://catbox.moe/user/api.php",data={"reqtype":"fileupload"},files={"fileToUpload":open("kart.jpg","rb")}).text.strip()
-print("FOTO URL",foto_url)
+print("FOTO URL",foto_url) 
+foto_url = foto_url if foto_url.startswith("http") else requests.post("https://uguu.se/upload?output=json",files={"files[]":open("kart.jpg","rb")}).json()["files"][0]["url"]
+print("YENI FOTO URL",foto_url)
 r = requests.post(f"https://graph.facebook.com/v21.0/{ig}/media", data={"image_url": foto_url, "caption": aciklama, "access_token": token})
 print("IG KUTU", r.text)
 kutu = r.json()["id"]
