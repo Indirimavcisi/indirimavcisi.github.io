@@ -106,3 +106,18 @@ kart.save("kart.jpg",quality=92)
 print("KART HAZIR")
 subprocess.run(["ffmpeg","-y","-loop","1","-i","kart.jpg","-vf","zoompan=z='min(zoom+0.0015,1.12)':d=175:s=1080x1920:fps=25","-t","7","-c:v","libx264","-pix_fmt","yuv420p","reels.mp4"],check=False)
 print("REELS", os.path.exists("reels.mp4"))
+import requests
+token = os.environ["FB_PAGE_TOKEN"]
+ig = os.environ["IG_USER_ID"]
+aciklama = f"{u['ad']}\n{u['eski']:,.2f} TL yerine {u['yeni']:,.2f} TL\nLink: {u.get('link','')}\n#indirim #firsat"
+r = requests.post("https://graph.facebook.com/v21.0/me/photos", data={"access_token": token, "published": "false"}, files={"source": open("kart.jpg","rb")})
+print("FB FOTO", r.text)
+foto_id = r.json()["id"]
+r = requests.get(f"https://graph.facebook.com/v21.0/{foto_id}", params={"fields": "images", "access_token": token})
+print("FOTO LINK", r.text)
+foto_url = r.json()["images"][0]["source"]
+r = requests.post(f"https://graph.facebook.com/v21.0/{ig}/media", data={"image_url": foto_url, "caption": aciklama, "access_token": token})
+print("IG KUTU", r.text)
+kutu = r.json()["id"]
+r = requests.post(f"https://graph.facebook.com/v21.0/{ig}/media_publish", data={"creation_id": kutu, "access_token": token})
+print("IG PAYLASILDI", r.text)
