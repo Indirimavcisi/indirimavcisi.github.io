@@ -18,9 +18,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow requests
       - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - run: python beyin.py
+      - run: python beyin.py         
+        env:        
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
       - uses: actions/upload-artifact@v4
         with:
           name: kart-ve-reels
