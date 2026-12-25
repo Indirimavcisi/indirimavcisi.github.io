@@ -93,4 +93,6 @@ for satir in textwrap.wrap(u["ad"],28)[:2]:
 d.text((50,y+20),f"{u['eski']:,.2f} TL yerine %{u['yuzde']} indirimle",fill=(180,180,180),font=font(44,False))
 d.text((50,y+95),f"{u['yeni']:,.2f} TL",fill=(255,122,0),font=font(96))
 d.rectangle([0,Hh-120,W,Hh],fill=(255,122,0))
-d.text((45,Hh-90),"Link prof
+d.text((45,Hh-90),"Link profilde",fill=(255,255,255),font=font(60))
+kart.save("kart.jpg")
+print("KAYDEDILDI")
