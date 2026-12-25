@@ -58,7 +58,7 @@ for u in adaylar:
     ad = ((u.get("brand") or {}).get("name","") + " " + u.get("name","")).strip()
     if ad in gorulen:
         continue
-          gorulen.add(ad)
+    gorulen.add(ad)
     img = ""
     imgs = u.get("images") or []
     if imgs:
