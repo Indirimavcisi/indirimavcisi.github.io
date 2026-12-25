@@ -1,4 +1,4 @@
-import json, urllib.request, urllib.parse, io, os, subprocess, textwrap
+import json, urllib.request, urllib.parse, io, os, subprocess, textwrap, random
 from PIL import Image, ImageDraw, ImageFont
 KELIMELER = ["kulaklik","airfryer","supurge","termos","nevresim","ayakkabi","parfum","saat"]
 H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36","Accept":"application/json","Accept-Language":"tr-TR","Referer":"https://www.trendyol.com/","Origin":"https://www.trendyol.com","x-channel-id":"1","x-country-code":"TR","x-language":"tr","x-storefront-id":"1"}
@@ -61,22 +61,4 @@ for u in adaylar:
         img = "https://cdn.dsmcdn.com" + img
     link = u.get("url") or ""
     if link and not link.startswith("http"):
-        link = "https://www.trendyol.com" + link
-    if img:
-        temiz.append({"ad":ad,"yeni":yeni,"eski":eski,"yuzde":yuzde,"img":img,"link":link})
-temiz.sort(key=lambda x:-x["yuzde"])
-print("TOPLAM INDIRIMLI", len(temiz))
-if not temiz:
-    raise SystemExit("Urun bulunamadi")
-u = temiz[0]
-print("SECILEN", u)
-import requests
-token = os.environ["FB_PAGE_TOKEN"]
-ig = os.environ["IG_USER_ID"]
-aciklama = f"🔥 %{u['yuzde']} İNDİRİM\n{u['ad']}\n{u['eski']:,.2f} TL yerine {u['yeni']:,.2f} TL\nLink: {u.get('link','')}\n#indirim #firsat #kampanya"
-r = requests.post(f"https://graph.facebook.com/v21.0/{ig}/media", data={"image_url": u["img"], "caption": aciklama, "access_token": token})
-print("IG KUTU", r.text)
-kutu = r.json()["id"]
-import time; time.sleep(5)
-r = requests.post(f"https://graph.facebook.com/v21.0/{ig}/media_publish", data={"creation_id": kutu, "access_token": token})
-print("IG PAYLASILDI", r.text)
+        link = "https://www.trendyol.com" +
