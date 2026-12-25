@@ -119,4 +119,8 @@ for i in range(30):
  print("DURUM",s)
  if s.get("status_code")=="FINISHED":break
 p=post(ig+"/media_publish",{"creation_id":c["id"]})
-print("PAYLASILDI",p);print(post(p["id"]+"/comments",{"message":u["link"]}))
+print("PAYLASILDI",p)
+try:
+    print("YORUM",post(p["id"]+"/comments",{"message":"Urun linki: "+u["link"]}))
+except Exception as e:
+    print("YORUM HATA",e.read().decode() if hasattr(e,"read") else e)
