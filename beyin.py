@@ -77,8 +77,8 @@ d = ImageDraw.Draw(kart)
 def font(s,b=True):
     yol = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if b else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     return ImageFont.truetype(yol,s)
-d.rectangle([0,0,W,170],fill=(255,122,0))
-d.text((45,45),"INDIRIM AVCISI",fill=(255,255,255),font=font(72))
+d.rectangle([0,0,W,300],fill=(255,122,0))
+d.text((45,180),"INDIRIM AVCISI",fill=(255,255,255),font=font(72))
 try:
     req = urllib.request.Request(u["img"],headers=H)
     foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB")
@@ -88,7 +88,7 @@ try:
     kart.paste(zemin,(50,220))
 except Exception as e:
     print("FOTO HATA",e)
-y = 1260
+y = 1180
 for satir in textwrap.wrap(u["ad"],28)[:2]:
     d.text((50,y),satir,fill=(0,0,0),font=font(52)); y += 68
 d.text((50,y+20),f"{u['eski']:,.2f} TL yerine %{u['yuzde']} indirimle",fill=(180,180,180),font=font(44,False))
