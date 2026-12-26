@@ -115,6 +115,7 @@ def post(yol,veri):
 def get(yol):
  r=urllib.request.Request("https://graph.facebook.com/v21.0/"+yol+"?fields=status_code&access_token="+token)
  return json.load(urllib.request.urlopen(r))
+exec("import urllib.error\n_o=post\ndef post(yol,veri):\n try:\n  return _o(yol,veri)\n except urllib.error.HTTPError as e:\n  print('IG HATA',e.read().decode());raise")
 c=post(ig+"/media",{"media_type":"REELS","upload_type":"resumable","caption":cap,"share_to_feed":"true"})
 print("CONTAINER",c);v=open("reels.mp4","rb").read();r=urllib.request.Request(c["uri"],data=v,method="POST",headers={"Authorization":"OAuth "+token,"offset":"0","file_size":str(len(v))});print("UPLOAD",urllib.request.urlopen(r).read())
 for i in range(30):
