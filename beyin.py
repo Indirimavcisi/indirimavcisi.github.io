@@ -72,7 +72,7 @@ exec("try:\n import os as _o,json as _j,urllib.request as _r,urllib.parse as _p\
 u = random.choice(temiz[:30])
 print("SECILEN", u)
 W,Hh = 1080,1920
-kart = Image.new("RGB",(W,Hh),(0,0,0))
+kart = Image.new("RGB",(W,Hh),(255,255,255))
 d = ImageDraw.Draw(kart)
 def font(s,b=True):
     yol = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if b else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -90,15 +90,15 @@ except Exception as e:
     print("FOTO HATA",e)
 y = 1260
 for satir in textwrap.wrap(u["ad"],28)[:2]:
-    d.text((50,y),satir,fill=(255,255,255),font=font(52)); y += 68
+    d.text((50,y),satir,fill=(0,0,0),font=font(52)); y += 68
 d.text((50,y+20),f"{u['eski']:,.2f} TL yerine %{u['yuzde']} indirimle",fill=(180,180,180),font=font(44,False))
 d.text((50,y+95),f"{u['yeni']:,.2f} TL",fill=(255,122,0),font=font(96))
-d.rectangle([0,Hh-120,W,Hh],fill=(255,122,0))
-d.text((45,Hh-90),"Link profilde",fill=(255,255,255),font=font(60))
+d.rectangle([0,Hh-320,W,Hh],fill=(255,122,0))
+d.text((45,Hh-290),"Link profilde",fill=(255,255,255),font=font(60))
 kart.save("kart.jpg")
 print("KAYDEDILDI")
 import os,subprocess,time,json,urllib.parse
-subprocess.run(["ffmpeg","-y","-i","kart.jpg","-vf","scale=2160:3840,zoompan=z='min(zoom+0.0015,1.15)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=175:s=1080x1920:fps=25","-c:v","libx264","-pix_fmt","yuv420p","reels.mp4"],check=True)
+subprocess.run(["ffmpeg","-y","-i","kart.jpg","-vf","scale=2160:3840,zoompan=z='min(zoom+0.0015,1.02)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=175:s=1080x1920:fps=25","-c:v","libx264","-pix_fmt","yuv420p","reels.mp4"],check=True)
 print("REELS HAZIR")
 url=""
 print("VIDEO URL",url)
