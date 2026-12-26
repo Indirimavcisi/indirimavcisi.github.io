@@ -129,3 +129,12 @@ try:
     print("YORUM",post(p["id"]+"/comments",{"message":"Urun linki: "+u["link"]}))
 except Exception as e:
     print("YORUM HATA",e.read().decode() if hasattr(e,"read") else e)
+import os,html
+os.makedirs("docs",exist_ok=True)
+liste=[u]+[x for x in sorted(temiz,key=lambda x:-x["yuzde"]) if x["link"]!=u["link"]]
+kartlar=""
+for x in liste[:40]:
+ kartlar+=f'<div class="k"><span>%{x["yuzde"]} İNDİRİM</span><img src="{html.escape(x["img"])}"><p>{html.escape(x["ad"])}</p><s>{x["eski"]:,.2f} TL</s><b>{x["yeni"]:,.2f} TL</b><a href="{html.escape(x["link"])}">ÜRÜNE GİT ›</a></div>'
+sayfa='<meta name="viewport" content="width=device-width"><style>body{font-family:Arial;background:#f4f4f4;margin:0}header{background:#ff6a00;color:#fff;padding:24px 18px;border-radius:0 0 24px 24px;font-size:34px;font-weight:900;line-height:1}header small{font-size:14px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}.k{background:#fff;border-radius:14px;padding:10px;position:relative}.k span{position:absolute;right:8px;top:8px;background:#ff6a00;color:#fff;padding:4px 7px;border-radius:8px;font-weight:700;font-size:12px}.k img{width:100%;height:150px;object-fit:contain}.k p{height:54px;overflow:hidden;font-size:14px}.k s{color:#999;display:block}.k b{color:#ff6a00;font-size:22px;display:block;margin:4px 0}.k a{background:#ff6a00;color:#fff;text-decoration:none;display:block;text-align:center;padding:11px;border-radius:9px;font-weight:900}</style><header>İNDİRİM<br>AVCISI<br><small>En İyi Fırsatlar, Tek Vitrinde</small></header><div class="g">'+kartlar+'</div>'
+open("docs/index.html","w",encoding="utf-8").write(sayfa)
+print("VITRIN HAZIR",len(liste[:40]))
