@@ -68,6 +68,7 @@ temiz.sort(key=lambda x:-x["yuzde"])
 print("TOPLAM INDIRIMLI", len(temiz))
 if not temiz:
     raise SystemExit("Urun bulunamadi")
+exec("try:\n import os as _o,json as _j,urllib.request as _r,urllib.parse as _p\n _t=_o.environ['FB_PAGE_TOKEN'];_ig=_o.environ['IG_USER_ID']\n _u='https://graph.facebook.com/v21.0/'+_ig+'/media?fields=caption&limit=50&access_token='+_p.quote(_t)\n _d=_j.load(_r.urlopen(_u,timeout=25))\n _e=' '.join((x.get('caption') or '') for x in _d.get('data',[]))\n globals()['temiz']=[x for x in temiz if x['ad'] not in _e]\n print('TEKRAR KONTROL',len(temiz))\nexcept Exception as e:\n print('TEKRAR HATA',e)")
 u = random.choice(temiz[:30])
 print("SECILEN", u)
 W,Hh = 1080,1920
