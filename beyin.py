@@ -77,8 +77,8 @@ d = ImageDraw.Draw(kart)
 def font(s,b=True):
     yol = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if b else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     return ImageFont.truetype(yol,s)
-d.rectangle([0,0,W,300],fill=(255,122,0))
-d.text((45,180),"INDIRIM AVCISI",fill=(255,255,255),font=font(72))
+d.rectangle([0,0,W,220],fill=(255,122,0))
+d.text((230,125),"INDIRIM AVCISI",fill=(255,255,255),font=font(72))
 try:
     req = urllib.request.Request(u["img"],headers=H)
     foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB")
