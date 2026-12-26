@@ -126,7 +126,7 @@ for i in range(30):
 p=post(ig+"/media_publish",{"creation_id":c["id"]})
 print("PAYLASILDI",p)
 try:
-    print("YORUM",post(p["id"]+"/comments",{"message":"Urun linki: "+u["link"]https://indirimavcisi.github.io"}))
+    print("YORUM",post(p["id"]+"/comments",{"message":"Urun linki: "+u["link"]+"Vitrin: https://indirimavcisi.github.io"}))
 except Exception as e:
     print("YORUM HATA",e.read().decode() if hasattr(e,"read") else e)
 import os,html
