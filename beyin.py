@@ -71,7 +71,8 @@ print("TOPLAM INDIRIMLI", len(temiz))
 if not temiz:
     raise SystemExit("Urun bulunamadi")
 exec("try:\n import os as _o,json as _j,urllib.request as _r,urllib.parse as _p\n _t=_o.environ['FB_PAGE_TOKEN'];_ig=_o.environ['IG_USER_ID']\n _u='https://graph.facebook.com/v21.0/'+_ig+'/media?fields=caption&limit=50&access_token='+_p.quote(_t)\n _d=_j.load(_r.urlopen(_u,timeout=25))\n _e=' '.join((x.get('caption') or '') for x in _d.get('data',[]))\n globals()['temiz']=[x for x in temiz if x['ad'] not in _e]\n print('TEKRAR KONTROL',len(temiz))\nexcept Exception as e:\n print('TEKRAR HATA',e)")
-u = random.choice(temiz[:30])
+exec("import random as _rr\n_t=[x for x in temiz if not any(k in x['ad'].lower() for k in ['kampanya','kupon','sepette','kod ile'])] or temiz\n_g={}\nfor x in _t:\n _s='Trendyol' if 'trendyol' in x['link'] else 'Hepsiburada' if 'hepsiburada' in x['link'] else 'Amazon' if 'amazon' in x['link'] else 'N11' if 'n11' in x['link'] else 'Diger'\n _g.setdefault(_s,[]).append(x)\nprint('KAYNAKLAR',{k:len(v) for k,v in _g.items()})\n_s=_rr.choice(list(_g));print('SECILEN KAYNAK',_s);globals()['u']=_rr.choice(_g[_s][:10])")
+
 print("SECILEN", u)
 W,Hh = 1080,1920
 kart = Image.new("RGB",(W,Hh),(255,255,255))
