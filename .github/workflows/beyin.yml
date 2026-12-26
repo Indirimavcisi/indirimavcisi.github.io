@@ -26,3 +26,9 @@ jobs:
             kart.jpg
             reels.mp4
             urun.json
+      - run: |
+          git config user.name bot
+          git config user.email bot@bot.com
+          git add docs
+          git diff --cached --quiet || git commit -m vitrin
+          git push
