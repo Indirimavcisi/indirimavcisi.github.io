@@ -2,12 +2,7 @@ name: Indirim Beyni
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * *"
-    - cron: "0 4 * * *"
-    - cron: "0 7 * * *"
-    - cron: "0 11 * * *"
-    - cron: "0 16 * * *"
-    - cron: "0 19 * * *"
+    - cron: "*/30 * * * *"
 permissions:
   contents: write
 jobs:
@@ -20,8 +15,8 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow requests
       - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - run: python beyin.py         
-        env:        
+      - run: python beyin.py
+        env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
       - uses: actions/upload-artifact@v4
@@ -31,4 +26,3 @@ jobs:
             kart.jpg
             reels.mp4
             urun.json
-            
