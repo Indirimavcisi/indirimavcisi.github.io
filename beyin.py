@@ -158,7 +158,7 @@ try:
     kart.paste(zemin,(50,220))
 except Exception as e:
     print("FOTO HATA",e)
-y = 1180
+y = 1230
 for satir in textwrap.wrap(u["ad"],28)[:2]:
     d.text((50,y),satir,fill=(0,0,0),font=font(52)); y += 68
 d.text((50,y+20),f"{u['eski']:,.2f} TL yerine %{u['yuzde']} indirimle",fill=(180,180,180),font=font(44,False))
