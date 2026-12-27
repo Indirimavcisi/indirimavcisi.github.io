@@ -92,6 +92,7 @@ for _k in ["indirimvarsa", "TAZEFIRSAT", "indirimfirsat", "kapisfirsat", "indiri
             _mt = _re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', _m, _re.S)
             _tx = _h.unescape(_re.sub(r"<[^>]+>", " ", _mt.group(1) if _mt else _m))
             _tx = _re.sub(r"\s+", " ", _tx);_tx=_re.sub(r"₺\s*([\d\.]+(?:,\d{1,2})?)",r"\1 TL",_tx);_tx=_tx.replace("₺"," TL")
+            if _re.search(r"kodu|kupon|uzeri|üzeri|\d+\s*/\s*\d+",_tx,_re.I):continue 
             _ps = []
             for _x in _re.findall(r"([\d\.]+(?:,\d{1,2})?)\s*TL", _tx):
                 try:
