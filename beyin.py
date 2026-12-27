@@ -42,7 +42,7 @@ temiz = []
 gorulen = set()
 for u in adaylar:
     p = u.get("price") or {}
-    yeni = fiyat(p,"discountedPrice","sellingPrice","currentPrice","price")
+    yeni = fiyat(p,"sellingPrice","currentPrice","price")
     eski = fiyat(p,"originalPrice","marketPrice","listPrice","oldPrice")
     if not yeni or not eski or eski <= yeni:
         continue
