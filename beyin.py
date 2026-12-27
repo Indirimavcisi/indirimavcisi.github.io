@@ -154,3 +154,28 @@ chat=os.environ.get("TELEGRAM_CHAT_ID") or os.environ.get("CHAT_ID") or os.envir
 if token and chat:veri=urllib.parse.urlencode({"chat_id":chat,"text":mesaj}).encode();urllib.request.urlopen("https://api.telegram.org/bot"+str(token)+"/sendMessage",data=veri,timeout=15);print("TELEGRAM OZET GONDERILDI")
 else:
     print("TELEGRAM TOKEN/CHAT YOK")
+harita=[("trendyol.","Trendyol"),("hepsiburada.","Hepsi"),("amazon.","Amazon"),("ciceksepeti.","Çiçek Sepeti"),("a101.","A101"),("bim.","BİM"),("gratis.","Gratis"),("migros.","Migros"),("n11.","N11"),("mediamarkt.","MediaMarkt"),("lcwaikiki.","LC"),("defacto.","DeFacto")]
+say2={}
+for x in temiz:
+    link=str(x.get("link","")).lower()
+    ad="Diger"
+    for anahtar,magaza in harita:
+        if anahtar in link:
+            ad=magaza
+            break
+    say2[ad]=say2.get(ad,0)+1
+satir2=["Indirim Beyni Tur Bitti","Toplam: "+str(len(temiz))+" urun"]
+for anahtar,magaza in harita:
+    satir2.append(magaza+": "+str(say2.get(magaza,0))+" buldu")
+if say2.get("Diger"):
+    satir2.append("Diger: "+str(say2["Diger"])+" buldu")
+mesaj2="\n".join(satir2)
+print(mesaj2)
+token2=os.environ.get("INDIRIM_TELEGRAM_TOKEN","")
+chat2=os.environ.get("INDIRIM_TELEGRAM_CHAT_ID","")
+if token2 and chat2:
+        veri2=urllib.parse.urlencode({"chat_id":chat2,"text":mesaj2}).encode()
+        urllib.request.urlopen("https://api.telegram.org/bot"+token2+"/sendMessage",data=veri2,timeout=15)
+    print("INDIRIM TELEGRAM GONDERILDI")
+else:
+    print("INDIRIM TELEGRAM YOK")
