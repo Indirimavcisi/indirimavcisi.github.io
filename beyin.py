@@ -8,10 +8,18 @@ ARAMALAR=["airfryer","robot supurge","kablosuz kulaklik","akilli saat","elektrik
 urunler={};gorulen=set()
 for q in ARAMALAR:
     for sayfa in (1,2):
-        url="https://public.trendyol.com/discovery-web-searchgw-service/v2/api/infinite-scroll/sr?"+urllib.parse.urlencode({"q":q,"pi":sayfa,"culture":"tr-TR","userGenderId":1,"pId":0,"scoringAlgorithmId":2,"categoryRelevancyEnabled":"false","isLegalRequirementConfirmed":"false","searchStrategyType":"DEFAULT","productStampType":"TypeA","fixSlotProductAdsIncluded":"false","initialSearchText":q})
+        url="https://www.trendyol.com/sr?"+urllib.parse.urlencode({"q":q,"pi":sayfa})
         try:
-            veri=json.loads(cek(url))
-            liste=veri.get("result",{}).get("products",[]) or veri.get("products",[])
+            sayfa_html=cek(url).decode("utf-8","ignore");liste=[]
+            for anahtar in ('"products":','"productList":'):
+                i=sayfa_html.find(anahtar)
+                while i>=0 and not liste:
+                    try:
+                        aday,_=json.JSONDecoder().raw_decode(sayfa_html[i+len(anahtar):].lstrip())
+                        if isinstance(aday,list) and aday and isinstance(aday[0],dict):liste=aday
+                    except Exception:pass
+                    i=sayfa_html.find(anahtar,i+1)
+            print("SAYFA",q,sayfa,"URUN",len(liste))
         except Exception as e:
             print("TRENDYOL HATA",q,e);continue
         for p in liste:
