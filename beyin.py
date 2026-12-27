@@ -151,7 +151,7 @@ d.rectangle([0,0,W,220],fill=(255,122,0))
 d.text((230,125),"INDIRIM AVCISI",fill=(255,255,255),font=font(72))
 try:
     req = urllib.request.Request(u["img"],headers=H)
-    foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB");foto=foto.crop((0,int(foto.height*.08),foto.width,int(foto.height*.08)+foto.width)) if foto.height>foto.width*1.3 else foto;foto=foto.crop((int(foto.width*.27),int(foto.height*.03),int(foto.width*.73),int(foto.height*.49)));foto=foto.resize((980,980))
+    foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB");foto=foto.crop((0,int(foto.height*.08),foto.width,int(foto.height*.08)+foto.width)) if foto.height>foto.width*1.3 else foto;foto=foto.crop((int(foto.width*.05),int(foto.height*.03),int(foto.width*.95),int(foto.height*.97)));foto=foto.resize((980,980))
     foto.thumbnail((980,980))
     zemin = Image.new("RGB",(980,980),(255,255,255))
     zemin.paste(foto,((980-foto.width)//2,(980-foto.height)//2))
