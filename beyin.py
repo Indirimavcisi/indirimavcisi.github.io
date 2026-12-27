@@ -102,7 +102,7 @@ for _k in ["indirimvarsa", "TAZEFIRSAT", "indirimfirsat", "kapisfirsat", "indiri
             if not _link or not _im or not _ps:
                 continue
             if len(_ps) >= 2:
-                _eski, _yeni = _ps[0], _ps[-1]
+                _eski, _yeni = _ps[0], _ps[-1];_yz=round((_eski-_yeni)*100/_eski)
             else:
                 _yeni = _ps[0]
                 _d = _re.search(r"%\s*(\d{2})", _tx)
