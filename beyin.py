@@ -95,7 +95,7 @@ for _k in ["indirimvarsa", "TAZEFIRSAT", "indirimfirsat", "kapisfirsat", "indiri
             _ps = []
             for _x in _re.findall(r"([\d\.]+(?:,\d{1,2})?)\s*TL", _tx):
                 try:
-                    _ps.append(float(_x.replace(".", "").replace(",", ".")))
+                                _ps.append(float(_x.replace(".", "").replace(",", ".")))
                 except:
                     pass
             _ps = sorted(set([x for x in _ps if x > 50]), reverse=True)
@@ -106,10 +106,10 @@ for _k in ["indirimvarsa", "TAZEFIRSAT", "indirimfirsat", "kapisfirsat", "indiri
             else:
                 _yeni = _ps[0]
                 _d = _re.search(r"%\s*(\d{2})", _tx)
-                _yz0 = int(_d.group(1)) if _d and 20 <= int(_d.group(1)) <= 90 else 35
+                _yz0 = int(_d.group(1)) if _d and 20 <= int(_d.group(1)) <= 75 else 35
                 _eski = round(_yeni * 100 / (100 - _yz0), 2)
             _yz = round((_eski - _yeni) * 100 / _eski)
-            if _yz < 20 or _yz > 90:
+            if _yz < 20 or _yz > 75:
                 continue
             _ad = _re.split(r"[\d\.]+(?:,\d{1,2})?\s*TL", _tx)[0][-90:].strip(" -|")
             if _ad and _ad not in gorulen:
