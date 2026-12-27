@@ -138,3 +138,19 @@ for x in liste[:40]:
 sayfa='<meta name="viewport" content="width=device-width"><style>body{font-family:Arial;background:#f4f4f4;margin:0}header{background:#ff6a00;color:#fff;padding:24px 18px;border-radius:0 0 24px 24px;font-size:34px;font-weight:900;line-height:1}header small{font-size:14px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}.k{background:#fff;border-radius:14px;padding:10px;position:relative}.k span{position:absolute;right:8px;top:8px;background:#ff6a00;color:#fff;padding:4px 7px;border-radius:8px;font-weight:700;font-size:12px}.k img{width:100%;height:150px;object-fit:contain}.k p{height:54px;overflow:hidden;font-size:14px}.k s{color:#999;display:block}.k b{color:#ff6a00;font-size:22px;display:block;margin:4px 0}.k a{background:#ff6a00;color:#fff;text-decoration:none;display:block;text-align:center;padding:11px;border-radius:9px;font-weight:900}</style><header>İNDİRİM<br>AVCISI<br><small>En İyi Fırsatlar, Tek Vitrinde</small></header><div class="g">'+kartlar+'</div>'
 open("docs/index.html","w",encoding="utf-8").write(sayfa)
 print("VITRIN HAZIR",len(liste[:40]))
+import os,urllib.parse,collections,urllib.request
+
+sayac=collections.Counter([str(x.get("magaza","?")) for x in liste])
+satir=["Tur bitti","Toplam: "+str(len(liste))+" urun"]
+for m in ["Trendyol","Hepsi","Amazon","Çiçek Sepeti","A101","BİM","Gratis","Migros","N11","MediaMarkt","LC","DeFacto"]:
+    satir.append(m+": "+str(sayac.get(m,0))+" buldu")
+diger=[k+": "+str(v) for k,v in sayac.items() if k not in ["Trendyol","Hepsi","Amazon","Çiçek Sepeti","A101","BİM","Gratis","Migros","N11","MediaMarkt","LC","DeFacto"]]
+if diger:
+    satir.append("Diger: "+", ".join(diger))
+mesaj="\n".join(satir)
+print(mesaj)
+token=os.environ.get("TELEGRAM_TOKEN") or os.environ.get("BOT_TOKEN") or os.environ.get("TG_TOKEN") or globals().get("TELEGRAM_TOKEN","")
+chat=os.environ.get("TELEGRAM_CHAT_ID") or os.environ.get("CHAT_ID") or os.environ.get("TG_CHAT_ID") or globals().get("TELEGRAM_CHAT_ID","")
+if token and chat:veri=urllib.parse.urlencode({"chat_id":chat,"text":mesaj}).encode();urllib.request.urlopen("https://api.telegram.org/bot"+str(token)+"/sendMessage",data=veri,timeout=15);print("TELEGRAM OZET GONDERILDI")
+else:
+    print("TELEGRAM TOKEN/CHAT YOK")
