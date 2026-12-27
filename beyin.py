@@ -120,7 +120,7 @@ if os.path.exists("docs/urunler2.json"):
     try:eski_liste=json.load(open("docs/urunler2.json",encoding="utf-8"))
     except Exception:eski_liste=[]
 gor=set();liste=[]
-for x in [u]+temiz+eski_liste:
+for x in [u]+temiz:
     k=x["ad"].lower()[:45]
     if k in gor:continue
     gor.add(k);liste.append(x)
