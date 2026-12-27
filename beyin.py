@@ -151,14 +151,14 @@ d.rectangle([0,0,W,220],fill=(255,122,0))
 d.text((230,125),"INDIRIM AVCISI",fill=(255,255,255),font=font(72))
 try:
     req = urllib.request.Request(u["img"],headers=H)
-    foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB");foto=foto.crop((0,int(foto.height*.08),foto.width,int(foto.height*.08)+foto.width)) if foto.height>foto.width*1.3 else foto;foto=foto.crop((int(foto.width*.05),int(foto.height*.03),int(foto.width*.95),int(foto.height*.97)));foto=foto.resize((980,980))
+    foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB");foto=foto.crop((0,int(foto.height*.08),foto.width,int(foto.height*.08)+foto.width)) if foto.height>foto.width*1.0 else foto;foto=foto.crop((int(foto.width*.05),int(foto.height*.03),int(foto.width*.95),int(foto.height*.97)));foto=foto.resize((980,980))
     foto.thumbnail((980,980))
     zemin = Image.new("RGB",(980,980),(255,255,255))
     zemin.paste(foto,((980-foto.width)//2,(980-foto.height)//2))
     kart.paste(zemin,(50,220))
 except Exception as e:
     print("FOTO HATA",e)
-y = 1230
+y = 1230;u["ad"]=''.join(c for c in u["ad"] if ord(c)<10000).strip()
 for satir in textwrap.wrap(u["ad"],28)[:2]:
     d.text((50,y),satir,fill=(0,0,0),font=font(52)); y += 68
 d.text((50,y+20),f"{u['eski']:,.2f} TL yerine %{u['yuzde']} indirimle",fill=(180,180,180),font=font(44,False))
