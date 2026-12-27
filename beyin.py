@@ -173,9 +173,13 @@ mesaj2="\n".join(satir2)
 print(mesaj2)
 token2=os.environ.get("INDIRIM_TELEGRAM_TOKEN","")
 chat2=os.environ.get("INDIRIM_TELEGRAM_CHAT_ID","")
-if token2 and chat2:
-        veri2=urllib.parse.urlencode({"chat_id":chat2,"text":mesaj2}).encode()
+'''if token2 and chat2:
+veri2=urllib.parse.urlencode({"chat_id":chat2,"text":mesaj2}).encode()
         urllib.request.urlopen("https://api.telegram.org/bot"+token2+"/sendMessage",data=veri2,timeout=15)
     print("INDIRIM TELEGRAM GONDERILDI")
 else:
     print("INDIRIM TELEGRAM YOK")
+'''
+veri2=urllib.parse.urlencode({"chat_id":chat2,"text":mesaj2}).encode()
+token2 and chat2 and urllib.request.urlopen("https://api.telegram.org/bot"+token2+"/sendMessage",data=veri2,timeout=15)
+print("INDIRIM TELEGRAM DURUM",bool(token2 and chat2))
