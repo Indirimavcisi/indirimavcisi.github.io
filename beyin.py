@@ -219,7 +219,7 @@ chat=os.environ.get("TELEGRAM_CHAT_ID") or os.environ.get("CHAT_ID") or os.envir
 if token and chat:veri=urllib.parse.urlencode({"chat_id":chat,"text":mesaj}).encode();urllib.request.urlopen("https://api.telegram.org/bot"+str(token)+"/sendMessage",data=veri,timeout=15);print("TELEGRAM OZET GONDERILDI")
 else:
     print("TELEGRAM TOKEN/CHAT YOK")
-harita=[("trendyol.","Trendyol"),("hepsiburada.","Hepsi"),("amazon.","Amazon"),("ciceksepeti.","Çiçek Sepeti"),("a101.","A101"),("bim.","BİM"),("gratis.","Gratis"),("migros.","Migros"),("n11.","N11"),("mediamarkt.","MediaMarkt"),("lcwaikiki.","LC"),("defacto.","DeFacto")]
+harita=[("trendyol.","Trendyol"),("hepsiburada.","Hepsi"),("amazon.","Amazon"),("ciceksepeti.","Çiçek Sepeti"),("a101.","A101"),("bim.","BİM"),("gratis.","Gratis"),("migros.","Migros"),("n11.","N11"),("mediamarkt.","MediaMarkt"),("lcwaikiki.","LC"),("defacto.","DeFacto")];harita=harita+[("hb.biz","Hepsi"),("ty.gl","Trendyol"),("amzn.","Amazon")]
 say2={}
 for x in temiz:
     link=str(x.get("link","")).lower()
