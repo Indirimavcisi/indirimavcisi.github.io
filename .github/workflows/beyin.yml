@@ -19,6 +19,8 @@ jobs:
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          INDIRIM_TELEGRAM_TOKEN: ${{ secrets.INDIRIM_TELEGRAM_TOKEN }}
+          INDIRIM_TELEGRAM_CHAT_ID: ${{ secrets.INDIRIM_TELEGRAM_CHAT_ID }}
       - uses: actions/upload-artifact@v4
         with:
           name: kart-ve-reels
