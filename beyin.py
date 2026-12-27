@@ -41,7 +41,7 @@ for kelime in KELIMELER:
 temiz = []
 gorulen = set()
 for u in adaylar:
-    if "kupon" in str(u).lower() or " kodu" in str(u).lower():
+    if any(k in str(u).lower() for k in ["kupon"," kodu","çok al","cok al","2 al","bedava","ücretsiz","ucretsiz"]):
         continue
     p = u.get("price") or {}
     yeni = fiyat(p,"sellingPrice","currentPrice","price")
