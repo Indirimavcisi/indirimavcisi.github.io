@@ -131,6 +131,7 @@ for _u in temiz:
     except Exception as _e2:
         print("LINK HATA", _e2)
 temiz.sort(key=lambda x:-x["yuzde"])
+for _u in temiz:_u["link"]=_u["link"]+("#hepsiburada" if "hb.biz" in _u["link"] else "#trendyol" if "ty.gl" in _u["link"] else "#amazon" if "amzn." in _u["link"] else "")
 print("TOPLAM INDIRIMLI", len(temiz))
 if not temiz:
     raise SystemExit("Urun bulunamadi")
