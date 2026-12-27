@@ -8,7 +8,7 @@ ARAMALAR=["airfryer","robot supurge","kablosuz kulaklik","akilli saat","elektrik
 urunler={};gorulen=set()
 for q in ARAMALAR:
     for sayfa in (1,2):
-        url="https://www.trendyol.com/sr?"+urllib.parse.urlencode({"q":q,"pi":sayfa});url="https://public.trendyol.com/discovery-web-searchgw-service/v2/api/infinite-scroll/sr?"+urllib.parse.urlencode({"q":q,"pi":sayfa,"culture":"tr-TR","userGenderId":1,"pId":0,"scoringAlgorithmId":2,"categoryRelevancyEnabled":False,"isLegalRequirementConfirmed":False,"searchStrategyType":"DEFAULT","productStampType":"TypeA","fixSlotProductAdsIncluded":True})
+        url="https://www.trendyol.com/sr?"+urllib.parse.urlencode({"q":q,"pi":sayfa});url="https://apigw.trendyol.com/discovery-web-searchgw-service/v2/api/infinite-scroll/sr?"+urllib.parse.urlencode({"q":q,"pi":sayfa,"culture":"tr-TR","userGenderId":1,"pId":0,"scoringAlgorithmId":2,"categoryRelevancyEnabled":False,"isLegalRequirementConfirmed":False,"searchStrategyType":"DEFAULT","productStampType":"TypeA","fixSlotProductAdsIncluded":True})
         try:
             sayfa_html=cek(url).decode("utf-8","ignore");liste=[]
             for anahtar in ('"products":','"productList":'):
