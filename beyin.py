@@ -87,7 +87,7 @@ for _k in ["indirimvarsa", "TAZEFIRSAT", "indirimfirsat", "kapisfirsat", "indiri
             if _gun != _bugun:
                 continue
             _ls = [_h.unescape(x) for x in _re.findall(r'href="(https?://[^"]+)"', _m)]
-            _link = next((x for x in _ls if any(d in x for d in ["trendyol.", "ty.gl", "hepsiburada.", "hb.biz", "amazon.", "amzn.", "n11.com", "sl.n11", "a101.", "bim.", "sokmarket.", "migros.", "carrefoursa.", "pazarama.", "ciceksepeti.", "mediamarkt.", "teknosa.", "vatanbilgisayar.", "idefix.", "boyner.", "flo.com", "lcwaikiki.", "defacto.", "koton.", "gratis."])), "")
+            _link = next((x for x in _ls if any(d in x for d in ["trendyol.", "ty.gl", "hepsiburada.", "hb.biz", "amazon.", "amzn.", "n11.com", "sl.n11", "a101.", "bim.", "sokmarket.", "migros.", "carrefoursa.", "pazarama.", "ciceksepeti.", "mediamarkt.", "teknosa.", "vatanbilgisayar.", "idefix.", "boyner.", "flo.com", "lcwaikiki.", "defacto.", "koton.", "gratis."]+["bit.ly", "cutt.ly", "tinyurl.", "rb.gy", "is.gd", "t.ly", "l24.im"])), "")
             _im = _re.search(r"background-image:url\('([^']+)'\)", _m)
             _mt = _re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', _m, _re.S)
             _tx = _h.unescape(_re.sub(r"<[^>]+>", " ", _mt.group(1) if _mt else _m))
@@ -118,6 +118,18 @@ for _k in ["indirimvarsa", "TAZEFIRSAT", "indirimfirsat", "kapisfirsat", "indiri
                 print("KANAL BUGUN", _k, _ad, _yeni)
     except Exception as _e:
         print(_k, "HATA", _e)
+        #LINK COZME
+import urllib.request as _r2, urllib.error as _e3
+for _u in temiz:
+    try:
+        if any(_d in _u["link"] for _d in ["ty.gl", "hb.biz", "amzn.", "sl.n11", "bit.ly", "cutt.ly", "tinyurl.", "rb.gy", "is.gd", "t.ly", "l24.im"]):
+            try:
+                _u["link"] = _r2.urlopen(_r2.Request(_u["link"], headers={"User-Agent": "Mozilla/5.0"}), timeout=8).geturl()
+            except _e3.HTTPError as _he:
+                _u["link"] = _he.geturl()
+            print("LINK COZULDU", _u["link"][:80])
+    except Exception as _e2:
+        print("LINK HATA", _e2)
 temiz.sort(key=lambda x:-x["yuzde"])
 print("TOPLAM INDIRIMLI", len(temiz))
 if not temiz:
