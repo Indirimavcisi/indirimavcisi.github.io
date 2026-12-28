@@ -100,6 +100,7 @@ d.rectangle([0,Hh-320,W,Hh],fill=(255,122,0))
 d.text((45,Hh-290),"Link profilde",fill=(255,255,255),font=font(60))
 kart.save("kart.jpg")
 print("KAYDEDILDI")
+import random,shutil;shutil.copy(random.choice(["muzik2.wav","muzik3.wav","muzik4.wav","muzik5.wav","muzik6.wav"]),"muzik_hos.wav")
 import os,subprocess,time,json,urllib.parse
 subprocess.run(["ffmpeg","-y","-i","kart.jpg","-i","muzik_x5f_hos.wav","-c:a","aac","-shortest","-vf","scale=2160:3840,zoompan=z='min(zoom+0.0015,1.02)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=175:s=1080x1920:fps=25","-c:v","libx264","-pix_fmt","yuv420p","reels.mp4"],check=True)
 print("REELS HAZIR")
