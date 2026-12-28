@@ -65,7 +65,7 @@ for u in adaylar:
     if img:
         temiz.append({"ad":ad,"yeni":yeni,"eski":eski,"yuzde":yuzde,"img":img,"link":link})
 temiz.sort(key=lambda x:-x["yuzde"])
-exec('\nimport urllib.request as _r,re as _re,html as _h\nfor _k in ["indirimvarsa","TAZEFIRSAT","indirimfirsat","kapisfirsat","indirimpaylasim","efsanefiyat","indirim_ruzgari"]:\n try:\n  _s=_r.urlopen(_r.Request("https://t.me/s/"+_k,headers={"User-Agent":"Mozilla/5.0"}),timeout=20).read().decode("utf-8","ignore")\n  for _m in _re.findall(r\'tgme_widget_message_wrap.*?(?=tgme_widget_message_wrap|\\Z)\',_s,_re.S)[-20:]:\n   _ls=[_h.unescape(x) for x in _re.findall(r\'href="(https?://[^"]+)"\',_m)]\n   _link=next((x for x in _ls if any(d in x for d in ["hepsiburada.","hb.biz","amzn.","ty.gl","trendyol.","amazon.","n11.com","sl.n11","ciceksepeti.","ciceksepeti.com","a101.com.tr","bim.com.tr","mediamarkt.com.tr","gratis.com","migros.com.tr","lcwaikiki.com","defacto.com.tr"])),"")\n   _im=_re.search(r"background-image:url\\(\'([^\']+)\'\\)",_m)\n   _tx=_h.unescape(_re.sub("<[^>]+>"," ",_m));_tx=_re.sub(r"\\s+"," ",_tx)\n   _ps=[]\n   for _x in _re.findall(r"([\\d\\.]+(?:,\\d{1,2})?)\\s*TL",_tx):\n    try:_ps.append(float(_x.replace(".","").replace(",",".")))\n    except:pass\n   _ps=sorted(set([x for x in _ps if x>50]),reverse=True)\n   if not _link or not _im or len(_ps)<1 or any(k in _tx.lower() for k in ["kupon","kampanya","sepette","kod ile","hepsiburada çiçeksepeti","kupon haberleri"]):continue\n   _eski,_yeni=_ps[0],_ps[-1];_yz=round((_eski-_yeni)*100/_eski)\n   if _yz<0 or _yz>90:continue\n   _ad=_tx.split("TL")[0].split(chr(10))[-1][-90:].strip(" -|🔥🎯")\n   if _ad and _ad not in gorulen:\n    gorulen.add(_ad);temiz.append({"ad":_ad,"yeni":_yeni,"eski":_eski,"yuzde":_yz,"img":_im.group(1),"link":_link});print("KANAL",_k,_ad,_yeni)\n except Exception as _e:print(_k,"HATA",_e)\n')
+exec('\nimport urllib.request as _r,re as _re,html as _h\nfor _k in ["indirimvarsa","TAZEFIRSAT","indirimfirsat","kapisfirsat","indirimpaylasim","efsanefiyat"]:\n try:\n  _s=_r.urlopen(_r.Request("https://t.me/s/"+_k,headers={"User-Agent":"Mozilla/5.0"}),timeout=20).read().decode("utf-8","ignore")\n  for _m in _re.findall(r\'tgme_widget_message_wrap.*?(?=tgme_widget_message_wrap|\\Z)\',_s,_re.S)[-20:]:\n   _ls=[_h.unescape(x) for x in _re.findall(r\'href="(https?://[^"]+)"\',_m)]\n   _link=next((x for x in _ls if any(d in x for d in ["hepsiburada.","amazon.","n11.com","sl.n11","ciceksepeti.","ciceksepeti.com","a101.com.tr","bim.com.tr","mediamarkt.com.tr","gratis.com","migros.com.tr","lcwaikiki.com","defacto.com.tr"])),"")\n   _im=_re.search(r"background-image:url\\(\'([^\']+)\'\\)",_m)\n   _tx=_h.unescape(_re.sub("<[^>]+>"," ",_m));_tx=_re.sub(r"\\s+"," ",_tx)\n   _ps=[]\n   for _x in _re.findall(r"([\\d\\.]+(?:,\\d{1,2})?)\\s*TL",_tx):\n    try:_ps.append(float(_x.replace(".","").replace(",",".")))\n    except:pass\n   _ps=sorted(set([x for x in _ps if x>50]),reverse=True)\n   if not _link or not _im or len(_ps)<2 or any(k in _tx.lower() for k in ["kupon","kampanya","sepette","kod ile","hepsiburada çiçeksepeti","kupon haberleri"]):continue\n   _eski,_yeni=_ps[0],_ps[-1];_yz=round((_eski-_yeni)*100/_eski)\n   if _yz<20 or _yz>90:continue\n   _ad=_tx.split("TL")[0].split(chr(10))[-1][-90:].strip(" -|🔥🎯")\n   if _ad and _ad not in gorulen:\n    gorulen.add(_ad);temiz.append({"ad":_ad,"yeni":_yeni,"eski":_eski,"yuzde":_yz,"img":_im.group(1),"link":_link});print("KANAL",_k,_ad,_yeni)\n except Exception as _e:print(_k,"HATA",_e)\n')
 temiz.sort(key=lambda x:-x["yuzde"])
 print("TOPLAM INDIRIMLI", len(temiz))
 if not temiz:
@@ -138,48 +138,3 @@ for x in liste[:40]:
 sayfa='<meta name="viewport" content="width=device-width"><style>body{font-family:Arial;background:#f4f4f4;margin:0}header{background:#ff6a00;color:#fff;padding:24px 18px;border-radius:0 0 24px 24px;font-size:34px;font-weight:900;line-height:1}header small{font-size:14px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}.k{background:#fff;border-radius:14px;padding:10px;position:relative}.k span{position:absolute;right:8px;top:8px;background:#ff6a00;color:#fff;padding:4px 7px;border-radius:8px;font-weight:700;font-size:12px}.k img{width:100%;height:150px;object-fit:contain}.k p{height:54px;overflow:hidden;font-size:14px}.k s{color:#999;display:block}.k b{color:#ff6a00;font-size:22px;display:block;margin:4px 0}.k a{background:#ff6a00;color:#fff;text-decoration:none;display:block;text-align:center;padding:11px;border-radius:9px;font-weight:900}</style><header>İNDİRİM<br>AVCISI<br><small>En İyi Fırsatlar, Tek Vitrinde</small></header><div class="g">'+kartlar+'</div>'
 open("docs/index.html","w",encoding="utf-8").write(sayfa)
 print("VITRIN HAZIR",len(liste[:40]))
-import os,urllib.parse,collections,urllib.request
-
-sayac=collections.Counter([str(x.get("magaza","?")) for x in liste])
-satir=["Tur bitti","Toplam: "+str(len(liste))+" urun"]
-for m in ["Trendyol","Hepsi","Amazon","Çiçek Sepeti","A101","BİM","Gratis","Migros","N11","MediaMarkt","LC","DeFacto"]:
-    satir.append(m+": "+str(sayac.get(m,0))+" buldu")
-diger=[k+": "+str(v) for k,v in sayac.items() if k not in ["Trendyol","Hepsi","Amazon","Çiçek Sepeti","A101","BİM","Gratis","Migros","N11","MediaMarkt","LC","DeFacto"]]
-if diger:
-    satir.append("Diger: "+", ".join(diger))
-mesaj="\n".join(satir)
-print(mesaj)
-token=os.environ.get("TELEGRAM_TOKEN") or os.environ.get("BOT_TOKEN") or os.environ.get("TG_TOKEN") or globals().get("TELEGRAM_TOKEN","")
-chat=os.environ.get("TELEGRAM_CHAT_ID") or os.environ.get("CHAT_ID") or os.environ.get("TG_CHAT_ID") or globals().get("TELEGRAM_CHAT_ID","")
-if token and chat:veri=urllib.parse.urlencode({"chat_id":chat,"text":mesaj}).encode();urllib.request.urlopen("https://api.telegram.org/bot"+str(token)+"/sendMessage",data=veri,timeout=15);print("TELEGRAM OZET GONDERILDI")
-else:
-    print("TELEGRAM TOKEN/CHAT YOK")
-harita=[("trendyol.","Trendyol"),("hepsiburada.","Hepsi"),("amazon.","Amazon"),("ciceksepeti.","Çiçek Sepeti"),("a101.","A101"),("bim.","BİM"),("gratis.","Gratis"),("migros.","Migros"),("n11.","N11"),("mediamarkt.","MediaMarkt"),("lcwaikiki.","LC"),("defacto.","DeFacto")]
-say2={}
-for x in temiz:
-    link=str(x.get("link","")).lower()
-    ad="Diger"
-    for anahtar,magaza in harita:
-        if anahtar in link:
-            ad=magaza
-            break
-    say2[ad]=say2.get(ad,0)+1
-satir2=["Indirim Beyni Tur Bitti","Toplam: "+str(len(temiz))+" urun"]
-for anahtar,magaza in harita:
-    satir2.append(magaza+": "+str(say2.get(magaza,0))+" buldu")
-if say2.get("Diger"):
-    satir2.append("Diger: "+str(say2["Diger"])+" buldu")
-mesaj2="\n".join(satir2)
-print(mesaj2)
-token2=os.environ.get("INDIRIM_TELEGRAM_TOKEN","")
-chat2=os.environ.get("INDIRIM_TELEGRAM_CHAT_ID","")
-'''if token2 and chat2:
-veri2=urllib.parse.urlencode({"chat_id":chat2,"text":mesaj2}).encode()
-        urllib.request.urlopen("https://api.telegram.org/bot"+token2+"/sendMessage",data=veri2,timeout=15)
-    print("INDIRIM TELEGRAM GONDERILDI")
-else:
-    print("INDIRIM TELEGRAM YOK")
-'''
-veri2=urllib.parse.urlencode({"chat_id":chat2,"text":mesaj2}).encode()
-token2 and chat2 and urllib.request.urlopen("https://api.telegram.org/bot"+token2+"/sendMessage",data=veri2,timeout=15)
-print("INDIRIM TELEGRAM DURUM",bool(token2 and chat2))
