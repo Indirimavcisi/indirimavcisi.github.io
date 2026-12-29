@@ -106,9 +106,9 @@ d.text((65,1355),f"{u['eski']:,.2f} TL yerine %{_oran} indirimle",fill=(160,160,
 _fiyat=f"{u['yeni']:,.2f} TL"; d.text((65,1425),_fiyat,fill=(255,140,0),font=font(78))
 d.text((65+d.textlength(_fiyat,font=font(78))+20,1442),"Link profilde",fill=(255,140,0),font=font(62))
 d.rectangle([0,1540,1080,1920],fill=(255,140,0))
-_satirlar=textwrap.wrap(u["ad"],24)[:2]; _y=1565-(len(_satirlar)-1)*45
+_satirlar=textwrap.wrap(u["ad"],24)[:2]; _y=1585-(len(_satirlar)-1)*45
 for _satir in _satirlar:
-    d.text(((1080-d.textlength(_satir,font=font(62)))//2,_y),_satir,fill=(255,255,255),font=font(62)); _y+=90
+    d.text(((1080-d.textlength(_satir,font=font(62)))//2,_y),_satir,fill=(255,255,255),font=font(62)); _y+=75
     kart.save("kart.jpg")
 print("KAYDEDILDI")
 import random,shutil;shutil.copy(random.choice(["muzik2.wav","muzik3.wav","muzik4.wav","muzik5.wav","muzik6.wav"]),"muzik_hos.wav")
