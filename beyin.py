@@ -102,9 +102,9 @@ try:
 except Exception as e: print("YENI FOTO HATA",e)
 d=ImageDraw.Draw(kart); d.rectangle([0,1330,1080,1540],fill=(255,255,255))
 _oran=int(round((1-u['yeni']/u['eski'])*100)) if u.get('eski') else 0
-d.text((50,1355),f"{u['eski']:,.2f} TL yerine %{_oran} indirimle",fill=(160,160,160),font=font(44,False))
-_fiyat=f"{u['yeni']:,.2f} TL"; d.text((50,1425),_fiyat,fill=(255,140,0),font=font(78))
-d.text((50+d.textlength(_fiyat,font=font(78))+95,1442),"Link profilde",fill=(255,140,0),font=font(62))
+d.text((65,1355),f"{u['eski']:,.2f} TL yerine %{_oran} indirimle",fill=(160,160,160),font=font(44,False))
+_fiyat=f"{u['yeni']:,.2f} TL"; d.text((65,1425),_fiyat,fill=(255,140,0),font=font(78))
+d.text((65+d.textlength(_fiyat,font=font(78))+20,1442),"Link profilde",fill=(255,140,0),font=font(62))
 d.rectangle([0,1540,1080,1920],fill=(255,140,0))
 _satirlar=textwrap.wrap(u["ad"],24)[:2]; _y=1615-(len(_satirlar)-1)*45
 for _satir in _satirlar:
