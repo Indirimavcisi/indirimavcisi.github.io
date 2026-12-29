@@ -106,7 +106,7 @@ d.text((50,1355),f"{u['eski']:,.2f} TL yerine %{_oran} indirimle",fill=(160,160,
 _fiyat=f"{u['yeni']:,.2f} TL"; d.text((50,1425),_fiyat,fill=(255,140,0),font=font(78))
 d.text((50+d.textlength(_fiyat,font=font(78))+95,1442),"Link profilde",fill=(255,140,0),font=font(62))
 d.rectangle([0,1540,1080,1920],fill=(255,140,0))
-_satirlar=textwrap.wrap(u["ad"],24)[:2]; _y=1699-(len(_satirlar)-1)*45
+_satirlar=textwrap.wrap(u["ad"],24)[:2]; _y=1615-(len(_satirlar)-1)*45
 for _satir in _satirlar:
     d.text(((1080-d.textlength(_satir,font=font(62)))//2,_y),_satir,fill=(255,255,255),font=font(62)); _y+=90
     kart.save("kart.jpg")
