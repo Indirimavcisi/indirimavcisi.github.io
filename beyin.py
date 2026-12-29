@@ -98,7 +98,7 @@ d.text((50,y+95),f"{u['yeni']:,.2f} TL",fill=(255,122,0),font=font(96))
 d.rectangle([0,Hh-320,W,Hh],fill=(255,122,0))
 d.text((45,Hh-290),"Link profilde",fill=(255,255,255),font=font(60))
 try:
-        _f=foto.convert("RGB"); ImageDraw.Draw(kart).rectangle([0,220,1080,1330],fill=(255,255,255)); _s=min(1080/_f.width,1110/_f.height); _f=_f.resize((int(_f.width*_s),int(_f.height*_s)),Image.LANCZOS); kart.paste(_f,((1080-_f.width)//2,220))
+                _f=Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(u["img"],headers=H),timeout=25).read())).convert("RGB"); ImageDraw.Draw(kart).rectangle([0,220,1080,1330],fill=(255,255,255)); _s=min(1080/_f.width,1110/_f.height); _f=_f.resize((int(_f.width*_s),int(_f.height*_s)),Image.LANCZOS); kart.paste(_f,((1080-_f.width)//2,220))
 except Exception as e: print("YENI FOTO HATA",e)
 d=ImageDraw.Draw(kart); d.rectangle([0,1330,1080,1540],fill=(255,255,255))
 _oran=int(round((1-u['yeni']/u['eski'])*100)) if u.get('eski') else 0
@@ -106,7 +106,7 @@ d.text((50,1355),f"{u['eski']:,.2f} TL yerine %{_oran} indirimle",fill=(160,160,
 _fiyat=f"{u['yeni']:,.2f} TL"; d.text((50,1425),_fiyat,fill=(255,140,0),font=font(78))
 d.text((50+d.textlength(_fiyat,font=font(78))+95,1442),"Link profilde",fill=(255,140,0),font=font(62))
 d.rectangle([0,1540,1080,1920],fill=(255,140,0))
-_satirlar=textwrap.wrap(u["ad"],24)[:2]; _y=1700-(len(_satirlar)-1)*45
+_satirlar=textwrap.wrap(u["ad"],24)[:2]; _y=1620-(len(_satirlar)-1)*45
 for _satir in _satirlar:
     d.text(((1080-d.textlength(_satir,font=font(62)))//2,_y),_satir,fill=(255,255,255),font=font(62)); _y+=90
     kart.save("kart.jpg")
