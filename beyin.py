@@ -1,6 +1,6 @@
 import json, urllib.request, urllib.parse, io, os, subprocess, textwrap, random, time
 from PIL import Image, ImageDraw, ImageFont
-KELIMELER = ["kulaklik","airfryer","supurge","termos","nevresim","ayakkabi","parfum","saat"]
+KELIMELER = ["airfryer","ampul","ayakkabi","bebek","bisiklet","blender","bot","canta","ceket","cep telefonu","camasir makinesi","caydanlik","cocuk","deterjan","elbise","elektrikli supurge","etek","firin","gomlek","gozluk","hali","havlu","hirdavat","isitici","jean","kahve makinesi","kamp","kamera","kazak","klima","kol saati","koltuk","kozmetik","kulaklik","lamba","laptop","makyaj","masa","mont","mutfak","nevresim","ofis","oyuncak","pantolon","parfum","perde","robot supurge","sandalye","sampuan","scooter","spor ayakkabi","tablet","tencere","termos","tisort","tost makinesi","tv","utu","valiz","yatak","yemek takimi","yorgan","akilli saat","araba aksesuar","banyo","bebek arabasi","bicak","bilgisayar","bornoz","buzdolabi","cadir","cezve","cilt bakim","dekorasyon","el aletleri","erkek giyim","ev tekstili","fener","gardrop","gunes kremi","hamak","hediye","hoparlor","kadin giyim","kahve","kanepe","kask","kedi mamasi","kitap","klavye","kopek mamasi","kupa","kurutma makinesi","mangal","matkap","mikrodalga","mikser","monitor","mouse","musluk","ocak","okul cantasi","pijama","powerbank","priz","raf","ruj","sac kurutma","sandalet","sehpa","serum","sirt cantasi","soba","spor giyim","su aritma","sweatshirt","tabak","tava","telefon kilifi","temizlik","terlik","tesettur","tiras makinesi","triko","usb bellek","vantilator","vitamin","yastik","yazici","yoga","yuz kremi"]
 H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36","Accept":"application/json","Accept-Language":"tr-TR","Referer":"https://www.trendyol.com/","Origin":"https://www.trendyol.com","x-channel-id":"1","x-country-code":"TR","x-language":"tr","x-storefront-id":"1"}
 def cek(kelime):
     q = urllib.parse.quote(kelime)
@@ -29,7 +29,7 @@ def fiyat(p, *keys):
                     return float(v[kk])
     return 0
 adaylar = []
-for kelime in KELIMELER:
+for kelime in random.sample(KELIMELER,12):
     try:
         data = cek(kelime)
         liste = []
