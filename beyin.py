@@ -84,13 +84,13 @@ d.rectangle([0,0,W,220],fill=(255,122,0))
 d.text((230,125),"INDIRIM AVCISI",fill=(255,255,255),font=font(72))
 try:
     req = urllib.request.Request(u["img"],headers=H)
-    foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB");foto=foto.crop(ImageChops.difference(foto,Image.new("RGB",foto.size,(255,255,255))).point(lambda p:255 if p>15 else 0).getbbox() or (0,0,foto.width,foto.height));foto.thumbnail((980,980));foto=foto.resize((round(foto.width*max(980/foto.width,980/foto.height)),round(foto.height*max(980/foto.width,980/foto.height))));foto=foto.crop(((foto.width-980)//2,(foto.height-980)//2,(foto.width+980)//2,(foto.height+980)//2))
+    foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB");foto=foto.crop(ImageChops.difference(foto,Image.new("RGB",foto.size,(255,255,255))).point(lambda p:255 if p>15 else 0).getbbox() or (0,0,foto.width,foto.height));foto.thumbnail((980,980));foto=foto.resize((round(foto.width*max(980/foto.width,980/foto.height)),round(foto.height*max(980/foto.width,980/foto.height))));foto=foto.crop(((foto.width-980)//2,(foto.height-980)//4,(foto.width+980)//2,(foto.height+2940)//4))
     zemin = Image.new("RGB",(980,980),(255,255,255))
     zemin.paste(foto,((980-foto.width)//2,(980-foto.height)//2))
     kart.paste(zemin,(50,220))
 except Exception as e:
     print("FOTO HATA",e)
-y = 1180
+y = 1230
 for satir in textwrap.wrap(u["ad"],28)[:2]:
     d.text((50,y),satir,fill=(0,0,0),font=font(52)); y += 68
 d.text((50,y+20),f"{u['eski']:,.2f} TL yerine %{u['yuzde']} indirimle",fill=(180,180,180),font=font(44,False))
