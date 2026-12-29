@@ -98,7 +98,7 @@ d.text((50,y+95),f"{u['yeni']:,.2f} TL",fill=(255,122,0),font=font(96))
 d.rectangle([0,Hh-320,W,Hh],fill=(255,122,0))
 d.text((45,Hh-290),"Link profilde",fill=(255,255,255),font=font(60))
 try:
-    _f=foto.convert("RGB"); _s=max(1080/_f.width,1110/_f.height); _f=_f.resize((int(_f.width*_s),int(_f.height*_s))); kart.paste(_f,((1080-_f.width)//2,220+(1110-_f.height)//2))
+        _f=foto.convert("RGB"); ImageDraw.Draw(kart).rectangle([0,220,1080,1330],fill=(255,255,255)); _s=min(1080/_f.width,1110/_f.height); _f=_f.resize((int(_f.width*_s),int(_f.height*_s)),Image.LANCZOS); kart.paste(_f,((1080-_f.width)//2,220))
 except Exception as e: print("YENI FOTO HATA",e)
 d=ImageDraw.Draw(kart); d.rectangle([0,1330,1080,1540],fill=(255,255,255))
 _oran=int(round((1-u['yeni']/u['eski'])*100)) if u.get('eski') else 0
