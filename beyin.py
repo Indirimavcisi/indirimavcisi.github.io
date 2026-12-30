@@ -111,7 +111,7 @@ for _satir in _satirlar:
     d.text(((1080-d.textlength(_satir,font=font(62)))//2,_y),_satir,fill=(255,255,255),font=font(62)); _y+=75
     kart.save("kart.jpg")
 print("KAYDEDILDI")
-import random,shutil;shutil.copy(random.choice(["muzik2.wav","muzik3.wav","muzik4.wav","muzik5.wav","muzik6.wav"]),"muzik_hos.wav")
+import random,shutil;shutil.copy(random.choice(["muzik3.wav","muzik5.wav","muzik6.wav"]),"muzik_hos.wav")
 import os,subprocess,time,json,urllib.parse
 subprocess.run(["ffmpeg","-y","-i","kart.jpg","-i","muzik_hos.wav","-c:a","aac","-shortest","-vf","scale=2160:3840,zoompan=z='min(zoom+0.0015,1.02)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=175:s=1080x1920:fps=25","-c:v","libx264","-pix_fmt","yuv420p","reels.mp4"],check=True)
 print("REELS HAZIR")
