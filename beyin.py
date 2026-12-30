@@ -81,7 +81,7 @@ def font(s,b=True):
     yol = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if b else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     return ImageFont.truetype(yol,s)
 d.rectangle([0,0,W,220],fill=(255,122,0))
-d.text((230,125),"INDIRIM AVCISI",fill=(255,255,255),font=font(72));d.text(((1080-d.textlength("Takip et, kaçırma",font=font(36)))//2,45),"Takip et, kaçırma",fill=(255,255,255),font=font(36))
+d.text((230,125),"INDIRIM AVCISI",fill=(255,255,255),font=font(72));d.text(((1080-d.textlength("Takip et, kaçırma",font=font(45)))//2,75),"Takip et, kaçırma",fill=(255,255,255),font=font(45))
 try:
     req = urllib.request.Request(u["img"],headers=H)
     foto = Image.open(io.BytesIO(urllib.request.urlopen(req,timeout=25).read())).convert("RGB");foto=foto.crop(ImageChops.difference(foto,Image.new("RGB",foto.size,(255,255,255))).point(lambda p:255 if p>15 else 0).getbbox() or (0,0,foto.width,foto.height));foto.thumbnail((980,980));foto=foto.resize((round(foto.width*max(980/foto.width,980/foto.height)),round(foto.height*max(980/foto.width,980/foto.height))));foto=foto.crop(((foto.width-980)//2,(foto.height-980)//4,(foto.width+980)//2,(foto.height+2940)//4))
