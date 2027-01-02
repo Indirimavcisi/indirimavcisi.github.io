@@ -44,7 +44,7 @@ for u in adaylar:
     p = u.get("price") or {}
     yeni = fiyat(p,"discountedPrice","sellingPrice","currentPrice","price")
     eski = fiyat(p,"originalPrice","marketPrice","listPrice","oldPrice")
-    if not yeni or not eski or eski <= yeni or yeni>2500:
+    if not yeni or not eski or eski <= yeni or yeni>5000:
         continue
     yuzde = round((eski-yeni)*100/eski)
     if yuzde < 30:
