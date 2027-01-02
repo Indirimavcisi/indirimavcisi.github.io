@@ -47,7 +47,7 @@ for u in adaylar:
     if not yeni or not eski or eski <= yeni or yeni>5000:
         continue
     yuzde = round((eski-yeni)*100/eski)
-    if yuzde < 30:
+    if yuzde < 40:
         continue
     b=u.get("brand"); ad=((b.get("name","") if isinstance(b,dict) else (b or ""))+" "+u.get("name","")).strip()
     if ad in gorulen:
